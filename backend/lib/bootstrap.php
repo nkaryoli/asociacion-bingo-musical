@@ -9,3 +9,4 @@ require_once __DIR__ . '/http.php';
 require_once __DIR__ . '/catalogo.php';
 require_once __DIR__ . '/emociones.php';
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/juego.php';

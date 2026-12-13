@@ -66,6 +66,8 @@ function ejecutar_api(callable $endpoint): never
 		responder_error(500, 'no_response', 'Sin respuesta');
 	} catch (ErrorApi $e) {
 		responder_error($e->status, $e->codigo, $e->getMessage());
+	} catch (ReglaIncumplida $e) {
+		responder_error(422, $e->codigo, $e->getMessage());
 	} catch (Throwable $e) {
 		error_log('[bingo] ' . $e->getMessage());
 		responder_error(500, 'server_error', 'Error interno del servidor');
