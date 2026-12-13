@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './lib/api.js';
 import Carton from './components/Carton.jsx';
+import SelectorEmocion from './components/SelectorEmocion.jsx';
 
 export default function App() {
   const [canciones, setCanciones] = useState([]);
@@ -19,6 +20,7 @@ export default function App() {
   return (
     <main className="contenedor">
       <h1>Bingo musical</h1>
+      <SelectorEmocion />
       {cargando && <p role="status">Cargando canciones…</p>}
       {error && <p className="aviso error" role="alert">{error}</p>}
       {!cargando && !error && <Carton canciones={canciones.slice(0, 9)} />}
