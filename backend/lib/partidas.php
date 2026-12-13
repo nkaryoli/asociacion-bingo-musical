@@ -142,3 +142,136 @@ function cargar_partida(int $id, int $usuario_id): ?array
 		'sonadas' => $sonadas,
 	];
 }
+
+function listar_partidas(int $usuario_id): array
+{
+	$q = db()->prepare(
+		'SELECT id, modo, filtros, ronda, total_sorteo, version, estado, linea, creado_en
+		FROM partidas 
+		WHERE usuario_id = :u 
+		ORDER BY id DESC'
+	);
+	$q->execute(['u' => $usuario_id]);
+
+	return array_map(function (array $p): array {
+		$f = json_decode((string) $p['filtros'], true) ?: [];
+		return [
+				'id' => (int) $p['id'], 'modo' => $p['modo'],
+				'emociones' => $f['emociones'] ?? [], 'temas' => $f['temas'] ?? [],
+				'ronda' => (int) $p['ronda'], 'total_sorteo' => (int) $p['total_sorteo'],
+				'version' => (int) $p['version'], 'estado' => $p['estado'],
+				'linea' => (bool) $p['linea'], 'creado_en' => $p['creado_en'],
+		];
+	}, $q->fetchAll());
+}
+
+/** Hace sonar la siguiente canción. Lanza 404, 409 o ReglaIncumplida. */
+function avanzar_sorteo(int $id, int $usuario_id, int $version): void
+{
+	$q = db()->prepare(
+		'SELECT version, estado, ronda, total_sorteo FROM partidas WHERE id = :id AND usuario_id = :u'
+	);
+	$q->execute(['id' => $id, 'u' => $usuario_id]);
+	$p = $q->fetch();
+	
+	if ($p === false) {
+		throw new ErrorApi(404, 'not_found', 'Partida no encontrada');
+	}
+
+	if ((int) $p['version'] !== $version) {
+		throw new ErrorApi(409, 'version_conflict', 'La partida ha cambiado: vuelve a consultarla');
+	}
+
+	if ($p['estado'] !== 'active') {
+		throw new ReglaIncumplida('game_finished', 'La partida ya terminó con bingo');
+	}
+	
+	if ((int) $p['ronda'] >= (int) $p['total_sorteo']) {
+		throw new ReglaIncumplida('draw_finished', 'Ya han sonado todas las canciones');
+	}
+
+	$u = db()->prepare(
+		'UPDATE partidas SET ronda = ronda + 1, version = version + 1
+		WHERE id = :id AND usuario_id = :u AND version = :v'
+	);
+	$u->execute(['id' => $id, 'u' => $usuario_id, 'v' => $version]);
+
+	if ($u->rowCount() !== 1) {          // otra petición se adelantó entre el SELECT y el UPDATE
+		throw new ErrorApi(409, 'version_conflict', 'La partida ha cambiado: vuelve a consultarla');
+	}
+}
+
+/** Marca una casilla del cartón. Las reglas las decide juego.php. */
+function marcar_casilla(int $id, int $usuario_id, int $version, int $posicion): void
+{
+	$pdo = db();
+	try {
+		$pdo->beginTransaction();
+
+		$q = $pdo->prepare('SELECT version, ronda FROM partidas WHERE id = :id AND usuario_id = :u');
+		$q->execute(['id' => $id, 'u' => $usuario_id]);
+		$p = $q->fetch();
+		
+		if ($p === false) {
+			throw new ErrorApi(404, 'not_found', 'Partida no encontrada');
+		}
+
+		if ((int) $p['version'] !== $version) {
+			throw new ErrorApi(409, 'version_conflict', 'La partida ha cambiado: vuelve a consultarla');
+		}
+
+		$ronda = (int) $p['ronda'];
+
+		$q = $pdo->prepare(
+			'SELECT origen_id, posicion_sorteo, posicion_carton, marcada
+			FROM partida_canciones WHERE partida_id = :id'
+		);
+		$q->execute(['id' => $id]);
+		
+		$carton = [];
+		$sonadas = [];
+		$marcadas = [];
+
+		foreach ($q->fetchAll() as $c) {
+			if ((int) $c['posicion_sorteo'] <= $ronda) {
+				$sonadas[] = (int) $c['origen_id'];
+			}
+			if ($c['posicion_carton'] !== null) {
+				$pos = (int) $c['posicion_carton'];
+				$carton[$pos] = ['id' => (int) $c['origen_id']];
+				if ((int) $c['marcada'] === 1) {
+					$marcadas[] = $pos;
+				}
+			}
+		}
+
+		validar_marca($carton, $sonadas, $marcadas, $posicion);   // lanza ReglaIncumplida
+
+		$marcadas[] = $posicion;
+		$u = $pdo->prepare(
+			'UPDATE partidas SET version = version + 1, linea = :l, estado = :e
+			WHERE id = :id AND version = :v'
+		);
+		$u->execute([
+			'l' => hay_linea($marcadas) ? 1 : 0,
+			'e' => hay_bingo($marcadas) ? 'finished' : 'active',
+			'id' => $id, 'v' => $version,
+		]);
+
+		if ($u->rowCount() !== 1) {
+			throw new ErrorApi(409, 'version_conflict', 'La partida ha cambiado: vuelve a consultarla');
+		}
+
+		$m = $pdo->prepare(
+			'UPDATE partida_canciones SET marcada = 1 
+			WHERE partida_id = :id AND posicion_carton = :p'
+		);
+		$m->execute(['id' => $id, 'p' => $posicion]);
+		$pdo->commit();
+	} catch (Throwable $e) {
+		if ($pdo->inTransaction()) {
+			$pdo->rollBack();
+		}
+		throw $e;
+	}
+}
