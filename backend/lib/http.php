@@ -32,7 +32,7 @@ function responder_error(int $status, string $codigo, string $mensaje): never
 			'ok' => false, 
 			'error' => [
 				'code' => $codigo,
-				'message' => $mensaje(),
+				'message' => $mensaje,
 			]
 		], 
 		JSON_UNESCAPED_UNICODE
