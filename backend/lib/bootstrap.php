@@ -11,3 +11,4 @@ require_once __DIR__ . '/emociones.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/juego.php';
 require_once __DIR__ . '/sesion.php';
+require_once __DIR__ . '/partidas.php';
