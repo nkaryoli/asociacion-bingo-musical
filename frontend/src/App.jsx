@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { obtenerSesion, cerrarSesion } from "./lib/api.js";
 import FormularioCuenta from "./components/FormularioCuenta.jsx";
 import SelectorEmocion from "./components/SelectorEmocion.jsx";
-import Carton from "./components/Carton.jsx";
+import Tablero from "./components/Tablero.jsx";
+import Historial from "./components/Historial.jsx";
 
 export default function App() {
   const [usuario, setUsuario] = useState(null);
@@ -23,6 +24,7 @@ export default function App() {
     try {
       await cerrarSesion();
       setUsuario(null);
+      setPartida(null);
     } catch (e) {
       setError(e.message);
     }
@@ -42,12 +44,13 @@ export default function App() {
             <button onClick={salir}>Cerrar sesión</button>
           </p>
           <SelectorEmocion onCreada={setPartida} />
-          {partida && (
-            <section>
-              <h2>Partida {partida.id}</h2>
-              <Carton canciones={partida.carton} />
-            </section>
-          )}
+
+          {partida && <Tablero partida={partida} onCambio={setPartida} />}
+
+          <Historial
+            recarga={partida ? `${partida.id}-${partida.version}` : "ninguna"}
+            onAbrir={setPartida}
+          />
         </>
       )}
     </main>
