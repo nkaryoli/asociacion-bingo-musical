@@ -13,11 +13,14 @@ export default function App() {
 
   useEffect(() => {
     let vigente = true;
+
     obtenerSesion()
       .then((u) => { if (vigente) setUsuario(u); })
       .catch((e) => { if (vigente) setError(e.message); })
       .finally(() => { if (vigente) setCargando(false); });
+
     return () => { vigente = false; };
+    
   }, []);
 
   async function salir() {
