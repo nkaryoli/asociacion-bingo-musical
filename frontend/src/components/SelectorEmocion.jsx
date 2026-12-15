@@ -1,62 +1,123 @@
-import { useState } from 'react';
-import { postJson } from '../lib/api.js';
+import { useEffect, useRef, useState } from 'react';
+import { postJson, postPrivado } from '../lib/api.js';
 import { EMOCIONES, TEMAS } from '../lib/emociones.js';
 
-export default function SelectorEmocion() {
-	const [emotion, setEmotion] = useState('calma');
-	const [temas, setTemas] = useState([]);
-	const [mensaje, setMensaje] = useState('');
+// Solo para pintar. Quien decide si se puede crear es PHP.
+const MINIMOS = { simple: [9], mix: [5, 4] };
 
-	function alternarTema(slug) {
-		setTemas(actuales => actuales.includes(slug)
-			? actuales.filter(t => t !== slug)     // quitar
-			: [...actuales, slug]);                // añadir (copia nueva)
-	}
+export default function SelectorEmocion({ onCreada }) {
+  const [modo, setModo] = useState('simple');
+  const [primera, setPrimera] = useState('');
+  const [segunda, setSegunda] = useState('');
+  const [temas, setTemas] = useState([]);
+  const [conteo, setConteo] = useState(null);      // {calma: 12, rabia: 2, ...}
+  const [error, setError] = useState('');
+  const [creando, setCreando] = useState(false);
+  // Un UUID por intento: si se reenvía la misma petición, PHP no duplica la partida.
+  const requestId = useRef(crypto.randomUUID());
 
-	async function enviar(evento) {
-		evento.preventDefault();                 // sin recargar la página
-		try {
-			const datos = await postJson(
-        '/api/disponibilidad.php', 
-        { emotion, themes: temas }
+  // Cada vez que cambian los temas, se vuelve a preguntar a PHP cuántas hay.
+  useEffect(() => {
+    let vigente = true;
+
+    postJson('/api/disponibilidad.php', { emotion: 'calma', themes: temas })
+      .then(d => { if (vigente) { setConteo(d.por_emocion); setError(''); } })
+      .catch(e => { if (vigente) setError(e.message); });
+
+    return () => { vigente = false; };
+
+  }, [temas]);
+
+  const minimos = MINIMOS[modo];
+  const elegidas = modo === 'simple' ? [primera] : [primera, segunda];
+  const listo = conteo !== null
+    && elegidas.every((slug, i) => slug && conteo[slug] >= minimos[i])
+    && (modo === 'simple' || primera !== segunda);
+
+  function alternarTema(slug) {
+    setTemas(actuales => actuales.includes(slug)
+      ? actuales.filter(t => t !== slug)
+      : [...actuales, slug]);
+  }
+
+  async function crear(evento) {
+    evento.preventDefault();
+    setError('');
+    setCreando(true);
+    try {
+      const partida = await postPrivado('/api/partidas/crear.php', {
+        request_id: requestId.current,
+        modo,
+        emociones: elegidas,
+        temas,
+      });
+      
+      requestId.current = crypto.randomUUID();     // la siguiente partida será otra petición
+      onCreada(partida);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setCreando(false);
+    }
+  }
+
+  function opciones(indice, otraElegida) {
+    return EMOCIONES.map(e => {
+      const n = conteo ? conteo[e.slug] : 0;
+      const sinCanciones = conteo !== null && n < minimos[indice];
+      const repetida = e.slug === otraElegida;
+      return (
+        <option key={e.slug} value={e.slug} disabled={sinCanciones || repetida}>
+          {e.nombre} ({n}){sinCanciones ? ' · no disponible' : ''}
+        </option>
       );
-			setMensaje(`PHP acepta «${datos.emotion}»`);
-		} catch (e) {
-			setMensaje(`Error ${e.status}: ${e.message}`);
-		}
-	}
+    });
+  }
 
-	return (
-    <form className="tarjeta" onSubmit={enviar}>
-      <label htmlFor="emotion">Emoción</label>
-      <select
-        id="emotion"
-        value={emotion}
-        onChange={(e) => setEmotion(e.target.value)}
-      >
-        {EMOCIONES.map((e) => (
-          <option key={e.slug} value={e.slug}>
-            {e.nombre}
-          </option>
-        ))}
-        <option value="feliz">Feliz (provoca un 422)</option>
-      </select>
+  return (
+    <form className="tarjeta" onSubmit={crear}>
       <fieldset>
-        <legend>Temas</legend>
-        {TEMAS.map((t) => (
+        <legend>Modo</legend>
+        <label className="chip">
+          <input type="radio" name="modo" checked={modo === 'simple'} onChange={() => { setModo('simple'); setSegunda(''); }} />
+          Simple (9 de una emoción)
+        </label>
+        <label className="chip">
+          <input type="radio" name="modo" checked={modo === 'mix'} onChange={() => setModo('mix')} />
+          Mix (5 + 4 de dos emociones)
+        </label>
+      </fieldset>
+
+      <label htmlFor="emocion1">{modo === 'simple' ? 'Emoción' : 'Emoción principal (5)'}</label>
+      <select id="emocion1" value={primera} onChange={e => setPrimera(e.target.value)}>
+        <option value="">Elige una…</option>
+        {opciones(0, modo === 'mix' ? segunda : null)}
+      </select>
+
+      {modo === 'mix' && (
+        <>
+          <label htmlFor="emocion2">Segunda emoción (4)</label>
+          <select id="emocion2" value={segunda} onChange={e => setSegunda(e.target.value)}>
+            <option value="">Elige una…</option>
+            {opciones(1, primera)}
+          </select>
+        </>
+      )}
+
+      <fieldset>
+        <legend>Temas (opcional)</legend>
+        {TEMAS.map(t => (
           <label key={t.slug} className="chip">
-            <input
-              type="checkbox"
-              checked={temas.includes(t.slug)}
-              onChange={() => alternarTema(t.slug)}
-            />
+            <input type="checkbox" checked={temas.includes(t.slug)} onChange={() => alternarTema(t.slug)} />
             {t.nombre}
           </label>
         ))}
       </fieldset>
-      <button type="submit">Comprobar con PHP</button>
-      {mensaje && <p role="status">{mensaje}</p>}
+
+      {error && <p className="aviso error" role="alert">{error}</p>}
+      <button type="submit" disabled={!listo || creando}>
+        {creando ? 'Creando…' : 'Crear partida'}
+      </button>
     </form>
   );
-
 }
