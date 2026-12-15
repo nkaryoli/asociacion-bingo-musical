@@ -38,7 +38,7 @@ export const postPrivado = (ruta, datos = {}) => postJson(ruta, datos, csrf);
 export async function obtenerSesion() {
   const data = await api("/api/session.php");
   csrf = data.csrf;
-  return data.usuario;            // {alias, email} o null
+  return data.usuario; // {alias, email} o null
 }
 
 export async function iniciarSesion(email, password) {
@@ -49,9 +49,27 @@ export async function iniciarSesion(email, password) {
 
 export const registrar = (email, alias, password) => {
   return postJson("/api/register.php", { email, alias, password });
-}
+};
 
 export async function cerrarSesion() {
   await postJson("/api/logout.php", {}, csrf);
   csrf = null;
+}
+
+export const listarPartidas = () => api("/api/partidas/listar.php");
+export const leerPartida = (id) => api(`/api/partidas/leer.php?id=${id}`);
+
+// Cada acción envía la versión que el cliente conoce: PHP decide si sigue vigente.
+export const avanzarSorteo = (p) => {
+  return postPrivado("/api/partidas/avanzar.php", { id: p.id, version: p.version });
+}
+
+export const marcarCasilla = (p, posicion) => {
+  return (
+    postPrivado("/api/partidas/marcar.php", {
+      id: p.id,
+      version: p.version,
+      posicion,
+    })
+  );
 }
