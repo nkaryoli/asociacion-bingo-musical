@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { obtenerSesion, cerrarSesion } from "./lib/api.js";
 import FormularioCuenta from "./components/FormularioCuenta.jsx";
+import SelectorEmocion from "./components/SelectorEmocion.jsx";
+import Carton from "./components/Carton.jsx";
 
 export default function App() {
   const [usuario, setUsuario] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [partida, setPartida] = useState(null);
 
   useEffect(() => {
     let vigente = true;
@@ -38,7 +41,13 @@ export default function App() {
           <p>Hola, <strong>{usuario.alias}</strong>{" "}
             <button onClick={salir}>Cerrar sesión</button>
           </p>
-          <p>Aquí irá el selector de emociones y las partidas.</p>
+          <SelectorEmocion onCreada={setPartida} />
+          {partida && (
+            <section>
+              <h2>Partida {partida.id}</h2>
+              <Carton canciones={partida.carton} />
+            </section>
+          )}
         </>
       )}
     </main>
