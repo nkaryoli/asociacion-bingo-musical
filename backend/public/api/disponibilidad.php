@@ -23,8 +23,19 @@ ejecutar_api(function (): void {
 		}
 	}
 
+	$temas = array_values(array_unique($temas));
+
+	$catalogo = obtener_catalogo();
+	$por_emocion = [];
+
+	foreach (array_keys(EMOCIONES) as $slug) {
+		$por_emocion[$slug] = count(filtrar_canciones($catalogo, $slug, $temas));
+	}
+
 	responder_json([
-	'emotion' => $emocion,
-	'themes'  => array_values(array_unique($temas)),
+			'emotion'     => $emocion,
+			'themes'      => $temas,
+			'count'       => $por_emocion[$emocion],
+			'por_emocion' => $por_emocion,
 	]);
 });
