@@ -1,29 +1,46 @@
-import { useEffect, useState } from 'react';
-import { api } from './lib/api.js';
-import Carton from './components/Carton.jsx';
-import SelectorEmocion from './components/SelectorEmocion.jsx';
+import { useEffect, useState } from "react";
+import { obtenerSesion, cerrarSesion } from "./lib/api.js";
+import FormularioCuenta from "./components/FormularioCuenta.jsx";
 
 export default function App() {
-  const [canciones, setCanciones] = useState([]);
+  const [usuario, setUsuario] = useState(null);
   const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let vigente = true;
-    api('/api/catalogo.php')
-      .then(datos => { if (vigente) setCanciones(datos); })
-      .catch(e => { if (vigente) setError(e.message); })
+    obtenerSesion()
+      .then((u) => { if (vigente) setUsuario(u); })
+      .catch((e) => { if (vigente) setError(e.message); })
       .finally(() => { if (vigente) setCargando(false); });
     return () => { vigente = false; };
   }, []);
 
+  async function salir() {
+    try {
+      await cerrarSesion();
+      setUsuario(null);
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
   return (
     <main className="contenedor">
       <h1>Bingo musical</h1>
-      <SelectorEmocion />
-      {cargando && <p role="status">Cargando canciones…</p>}
+      {cargando && <p role="status">Comprobando sesión…</p>}
       {error && <p className="aviso error" role="alert">{error}</p>}
-      {!cargando && !error && <Carton canciones={canciones.slice(0, 9)} />}
+
+      {!cargando && !usuario && <FormularioCuenta onEntrar={setUsuario} />}
+
+      {!cargando && usuario && (
+        <>
+          <p>Hola, <strong>{usuario.alias}</strong>{" "}
+            <button onClick={salir}>Cerrar sesión</button>
+          </p>
+          <p>Aquí irá el selector de emociones y las partidas.</p>
+        </>
+      )}
     </main>
   );
 }
