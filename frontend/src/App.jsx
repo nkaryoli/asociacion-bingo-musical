@@ -20,7 +20,7 @@ export default function App() {
       .finally(() => { if (vigente) setCargando(false); });
 
     return () => { vigente = false; };
-    
+
   }, []);
 
   async function salir() {
@@ -43,7 +43,9 @@ export default function App() {
 
       {!cargando && usuario && (
         <>
-          <p>Hola, <strong>{usuario.alias}</strong>{" "}
+          <p>Hola, 
+            <strong>{usuario.alias}</strong>
+            {" "}
             <button onClick={salir}>Cerrar sesión</button>
           </p>
           <SelectorEmocion onCreada={setPartida} />
