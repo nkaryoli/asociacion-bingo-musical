@@ -11,6 +11,7 @@ export default function SelectorEmocion({ onCreada }) {
   const [segunda, setSegunda] = useState('');
   const [temas, setTemas] = useState([]);
   const [conteo, setConteo] = useState(null);      // {calma: 12, rabia: 2, ...}
+  const [cargandoDisp, setCargandoDisp] = useState(true);
   const [error, setError] = useState('');
   const [creando, setCreando] = useState(false);
   // Un UUID por intento: si se reenvía la misma petición, PHP no duplica la partida.
@@ -21,11 +22,20 @@ export default function SelectorEmocion({ onCreada }) {
     let vigente = true;
 
     postJson('/api/disponibilidad.php', { emotion: 'calma', themes: temas })
-      .then(d => { if (vigente) { setConteo(d.por_emocion); setError(''); } })
-      .catch(e => { if (vigente) setError(e.message); });
+      .then(d => {
+        if (vigente) {
+          setConteo(d.por_emocion);
+          setError('');
+        }
+      })
+      .catch(e => {
+        if (vigente) setError(e.message);
+      })
+      .finally(() => {
+        if (vigente) setCargandoDisp(false);
+      });
 
     return () => { vigente = false; };
-
   }, [temas]);
 
   const minimos = MINIMOS[modo];
@@ -35,6 +45,7 @@ export default function SelectorEmocion({ onCreada }) {
     && (modo === 'simple' || primera !== segunda);
 
   function alternarTema(slug) {
+    setCargandoDisp(true);
     setTemas(actuales => actuales.includes(slug)
       ? actuales.filter(t => t !== slug)
       : [...actuales, slug]);
@@ -51,7 +62,7 @@ export default function SelectorEmocion({ onCreada }) {
         emociones: elegidas,
         temas,
       });
-      
+
       requestId.current = crypto.randomUUID();     // la siguiente partida será otra petición
       onCreada(partida);
     } catch (e) {
@@ -75,48 +86,81 @@ export default function SelectorEmocion({ onCreada }) {
   }
 
   return (
-    <form className="tarjeta" onSubmit={crear}>
-      <fieldset>
-        <legend>Modo</legend>
-        <label className="chip">
-          <input type="radio" name="modo" checked={modo === 'simple'} onChange={() => { setModo('simple'); setSegunda(''); }} />
-          Simple (9 de una emoción)
-        </label>
-        <label className="chip">
-          <input type="radio" name="modo" checked={modo === 'mix'} onChange={() => setModo('mix')} />
-          Mix (5 + 4 de dos emociones)
-        </label>
+    <form className="tarjeta" onSubmit={crear} aria-labelledby="titulo-config">
+      <h2 id="titulo-config">Nueva partida</h2>
+
+      <fieldset className="fieldset-grupo">
+        <legend>Modo de juego</legend>
+        <div className="chips-grupo">
+          <label className="chip">
+            <input
+              type="radio"
+              name="modo"
+              checked={modo === 'simple'}
+              onChange={() => { setModo('simple'); setSegunda(''); }}
+            />
+            Simple (9 de una emoción)
+          </label>
+          <label className="chip">
+            <input
+              type="radio"
+              name="modo"
+              checked={modo === 'mix'}
+              onChange={() => setModo('mix')}
+            />
+            Mix (5 + 4 de dos emociones)
+          </label>
+        </div>
       </fieldset>
 
-      <label htmlFor="emocion1">{modo === 'simple' ? 'Emoción' : 'Emoción principal (5)'}</label>
-      <select id="emocion1" value={primera} onChange={e => setPrimera(e.target.value)}>
-        <option value="">Elige una…</option>
-        {opciones(0, modo === 'mix' ? segunda : null)}
-      </select>
-
-      {modo === 'mix' && (
-        <>
-          <label htmlFor="emocion2">Segunda emoción (4)</label>
-          <select id="emocion2" value={segunda} onChange={e => setSegunda(e.target.value)}>
+      <div className={modo === 'mix' ? 'fila-selects' : ''}>
+        <div className="campo">
+          <label htmlFor="emocion1">
+            {modo === 'simple' ? 'Emoción (9 canciones)' : 'Emoción principal (5)'}
+          </label>
+          <select id="emocion1" value={primera} onChange={e => setPrimera(e.target.value)}>
             <option value="">Elige una…</option>
-            {opciones(1, primera)}
+            {opciones(0, modo === 'mix' ? segunda : null)}
           </select>
-        </>
+        </div>
+
+        {modo === 'mix' && (
+          <div className="campo">
+            <label htmlFor="emocion2">Segunda emoción (4)</label>
+            <select id="emocion2" value={segunda} onChange={e => setSegunda(e.target.value)}>
+              <option value="">Elige una…</option>
+              {opciones(1, primera)}
+            </select>
+          </div>
+        )}
+      </div>
+
+      <fieldset className="fieldset-grupo">
+        <legend>Temas (opcional, se combinan con OR)</legend>
+        <div className="chips-grupo">
+          {TEMAS.map(t => (
+            <label key={t.slug} className="chip">
+              <input
+                type="checkbox"
+                checked={temas.includes(t.slug)}
+                onChange={() => alternarTema(t.slug)}
+              />
+              {t.nombre}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {cargandoDisp && (
+        <p className="aviso info" role="status">
+          Comprobando disponibilidad en el catálogo…
+        </p>
       )}
 
-      <fieldset>
-        <legend>Temas (opcional)</legend>
-        {TEMAS.map(t => (
-          <label key={t.slug} className="chip">
-            <input type="checkbox" checked={temas.includes(t.slug)} onChange={() => alternarTema(t.slug)} />
-            {t.nombre}
-          </label>
-        ))}
-      </fieldset>
-
       {error && <p className="aviso error" role="alert">{error}</p>}
-      <button type="submit" disabled={!listo || creando}>
-        {creando ? 'Creando…' : 'Crear partida'}
+
+      <button type="submit" className="btn-primario" disabled={!listo || creando || cargandoDisp}>
+        {creando ? 'Creando partida…' : 'Crear partida'}
       </button>
     </form>
   );
