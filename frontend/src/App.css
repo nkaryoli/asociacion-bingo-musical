@@ -43,10 +43,11 @@ body {
 .casilla {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.6rem;
-  border: 2px solid #999;
-  border-radius: 0.5rem;
+  gap: .2rem;
+  padding: .6rem;
+  border: 2px solid #767676;
+  border-left: .6rem solid var(--color-emocion, #767676);
+  border-radius: .5rem;
   background: #fff;
   color: #222;
   cursor: pointer;
@@ -54,15 +55,25 @@ body {
 }
 
 .casilla.sonada {
-  border-color: #319b92;
+  border-top-color: #222;
+  border-right-color: #222;
+  border-bottom-color: #222;
 }
 
 .casilla.marcada {
   background: #d7f0dc;
-  border-color: #45965a;
 }
 
 .casilla:disabled {
   cursor: not-allowed;
-  opacity: 0.85;
+  opacity: .9;
+}
+
+/* Foco visible para quien navega con teclado */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+audio:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
 }
