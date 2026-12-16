@@ -9,12 +9,11 @@ INSERT INTO
         active
     )
 VALUES
-    -- calma: de 6 a 12 (para que el sorteo tenga extras)
     (
         56,
         'Agua quieta',
         'Orquesta Brisa',
-        '/audio/pausa.mp3',
+        '/audio/agua-quieta.mp3',
         'cine',
         'calma',
         true
@@ -23,7 +22,7 @@ VALUES
         57,
         'Hamaca al atardecer',
         'Luna Llena',
-        '/audio/pausa.mp3',
+        '/audio/hamaca-al-atardecer.mp3',
         'clasicos',
         'calma',
         true
@@ -32,7 +31,7 @@ VALUES
         58,
         'Niebla suave',
         'Studio Hikari',
-        '/audio/pausa.mp3',
+        '/audio/niebla-suave.mp3',
         'anime',
         'calma',
         true
@@ -64,12 +63,11 @@ VALUES
         'calma',
         true
     ),
-    -- alegría: de 5 a 9
     (
         59,
         'Fiesta en la plaza',
         'Los Satélites',
-        '/audio/pausa.mp3',
+        '/audio/fiesta-en-la-plaza.mp3',
         'pop',
         'alegria',
         true
@@ -78,7 +76,7 @@ VALUES
         60,
         'Confeti',
         'Delta Sur',
-        '/audio/pausa.mp3',
+        '/audio/confeti.mp3',
         'electronica',
         'alegria',
         true
@@ -87,7 +85,7 @@ VALUES
         61,
         'Sol de media tarde',
         'Turbo Kids',
-        '/audio/pausa.mp3',
+        '/audio/sol-de-media-tarde.mp3',
         'videojuegos',
         'alegria',
         true
@@ -96,17 +94,16 @@ VALUES
         62,
         'Bailando sin prisa',
         'Orquesta Brisa',
-        '/audio/pausa.mp3',
+        '/audio/bailando-sin-prisa.mp3',
         'clasicos',
         'alegria',
         true
     ),
-    -- energía: de 4 a 9
     (
         63,
         'Turbo final',
         'Turbo Kids',
-        '/audio/pausa.mp3',
+        '/audio/turbo-final.mp3',
         'videojuegos',
         'energia',
         true
@@ -115,7 +112,7 @@ VALUES
         64,
         'Pulso eléctrico',
         'Delta Sur',
-        '/audio/pausa.mp3',
+        '/audio/pulso-electrico.mp3',
         'electronica',
         'energia',
         true
@@ -124,7 +121,7 @@ VALUES
         65,
         'Carrera de neón',
         'Turbo Kids',
-        '/audio/pausa.mp3',
+        '/audio/carrera-de-neon.mp3',
         'videojuegos',
         'energia',
         true
@@ -133,7 +130,7 @@ VALUES
         66,
         'Salto mortal',
         'Los Satélites',
-        '/audio/pausa.mp3',
+        '/audio/salto-mortal.mp3',
         'pop',
         'energia',
         true
@@ -142,17 +139,16 @@ VALUES
         67,
         'Motor encendido',
         'Delta Sur',
-        '/audio/pausa.mp3',
+        '/audio/motor-encendido.mp3',
         'electronica',
         'energia',
         true
     ),
-    -- tristeza: de 5 a 9
     (
         68,
         'Lluvia en la ventana',
         'Luna Llena',
-        '/audio/pausa.mp3',
+        '/audio/lluvia-en-la-ventana.mp3',
         'cine',
         'tristeza',
         true
@@ -161,7 +157,7 @@ VALUES
         69,
         'Carta sin respuesta',
         'Studio Hikari',
-        '/audio/pausa.mp3',
+        '/audio/carta-sin-respuesta.mp3',
         'anime',
         'tristeza',
         true
@@ -170,7 +166,7 @@ VALUES
         70,
         'Último tren',
         'Orquesta Brisa',
-        '/audio/pausa.mp3',
+        '/audio/ultimo-tren.mp3',
         'clasicos',
         'tristeza',
         true
@@ -179,17 +175,16 @@ VALUES
         71,
         'Habitación vacía',
         'Los Satélites',
-        '/audio/pausa.mp3',
+        '/audio/habitacion-vacia.mp3',
         'pop',
         'tristeza',
         true
     ),
-    -- nostalgia: de 5 a 9
     (
         72,
         'Verano del 98',
         'Los Satélites',
-        '/audio/pausa.mp3',
+        '/audio/verano-del-98.mp3',
         'pop',
         'nostalgia',
         true
@@ -198,7 +193,7 @@ VALUES
         73,
         'Cinta regrabada',
         'Luna Llena',
-        '/audio/pausa.mp3',
+        '/audio/cinta-regrabada.mp3',
         'clasicos',
         'nostalgia',
         true
@@ -207,7 +202,7 @@ VALUES
         74,
         'Recreativa de barrio',
         'Turbo Kids',
-        '/audio/pausa.mp3',
+        '/audio/recreativa-de-barrio.mp3',
         'videojuegos',
         'nostalgia',
         true
@@ -216,17 +211,16 @@ VALUES
         75,
         'Fotos antiguas',
         'Studio Hikari',
-        '/audio/pausa.mp3',
+        '/audio/fotos-antiguas.mp3',
         'anime',
         'nostalgia',
         true
     ),
-    -- esperanza: de 5 a 9
     (
         76,
         'Amanecer en la costa',
         'Orquesta Brisa',
-        '/audio/pausa.mp3',
+        '/audio/amanecer-en-la-costa.mp3',
         'cine',
         'esperanza',
         true
@@ -235,7 +229,7 @@ VALUES
         77,
         'Semilla',
         'Studio Hikari',
-        '/audio/pausa.mp3',
+        '/audio/semilla.mp3',
         'anime',
         'esperanza',
         true
@@ -244,7 +238,7 @@ VALUES
         78,
         'Puerta abierta',
         'Los Satélites',
-        '/audio/pausa.mp3',
+        '/audio/puerta-abierta.mp3',
         'pop',
         'esperanza',
         true
@@ -253,7 +247,7 @@ VALUES
         79,
         'Nuevo mapa',
         'Turbo Kids',
-        '/audio/pausa.mp3',
+        '/audio/nuevo-mapa.mp3',
         'videojuegos',
         'esperanza',
         true
