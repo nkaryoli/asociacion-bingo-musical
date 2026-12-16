@@ -7,3 +7,5 @@ reg.json
 login.json
 cookies.txt
 crear.json
+backend/public/audio/*.mp3
+backend/public/audio/*.ogg
