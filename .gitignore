@@ -9,3 +9,6 @@ cookies.txt
 crear.json
 backend/public/audio/*.mp3
 backend/public/audio/*.ogg
+reg2.json
+login2.json
+cookies2.txt
