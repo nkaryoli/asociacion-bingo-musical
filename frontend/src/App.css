@@ -235,7 +235,68 @@ select {
   cursor: pointer;
 }
 
-/* Cartón 3x3 */
+/* Cartón 3x3 y Tablero */
+.tablero-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.tablero-cabecera h2 {
+  margin: 0;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--superficie-alt);
+  border: 1px solid var(--borde-fuerte);
+}
+
+.badge-linea {
+  background: var(--aviso-fondo);
+  border-color: var(--aviso);
+  color: var(--aviso);
+}
+
+.badge-bingo {
+  background: var(--exito-fondo);
+  border-color: var(--exito);
+  color: var(--exito);
+}
+
+.reproductor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.9rem;
+  border-radius: var(--radio-sm);
+  background: var(--superficie-alt);
+  border: 1px solid var(--borde);
+  margin-bottom: 1rem;
+}
+
+.reproductor-info {
+  margin: 0;
+}
+
+.reproductor audio {
+  width: 100%;
+}
+
 .carton {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -277,6 +338,15 @@ select {
 .casilla:disabled {
   cursor: not-allowed;
   opacity: 0.85;
+}
+
+.casilla-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: var(--texto-suave);
 }
 
 /* Foco visible para navegación por teclado */

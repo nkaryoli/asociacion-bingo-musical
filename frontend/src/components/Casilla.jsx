@@ -6,21 +6,26 @@ export default function Casilla({ cancion, desactivada, onMarcar }) {
     .filter(Boolean)
     .join(" ");
 
+  const estadoTexto = cancion.marcada
+    ? "✓ Marcada"
+    : cancion.sonada
+      ? "● Ha sonado"
+      : "Pendiente";
+
   return (
     <button
       type="button"
       className={clases}
-      style={{ "--color-emocion": emocion?.color ?? "#999" }}
+      style={{ "--color-emocion": emocion?.color ?? "#64748b" }}
       aria-pressed={cancion.marcada}
       disabled={desactivada || cancion.marcada}
       onClick={() => onMarcar(cancion.posicion)}
     >
-      <strong>{cancion.title}</strong>
-      <small>{cancion.artist}</small>
-      <small>
-        {emocion?.nombre ?? cancion.emotion_slug}
-        {cancion.sonada && " · ha sonado"}
-        {cancion.marcada && " · ✓ marcada"}
+      <strong className="casilla-titulo">{cancion.title}</strong>
+      <small className="casilla-artista">{cancion.artist}</small>
+      <small className="casilla-meta">
+        <span>{emocion?.nombre ?? cancion.emotion_slug}</span>
+        <span>{estadoTexto}</span>
       </small>
     </button>
   );

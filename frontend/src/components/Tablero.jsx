@@ -8,7 +8,7 @@ export default function Tablero({ partida, onCambio }) {
   const [autoplay, setAutoplay] = useState(false);
   const [falloAudio, setFalloAudio] = useState(false);
 
-  const terminada = partida.estado === "finished";
+  const terminada = partida.estado === "finished" || partida.estado === "won" || partida.estado === "abandoned";
   const quedan = partida.ronda < partida.total_sorteo;
   const ultima = partida.sonadas[partida.sonadas.length - 1];
 
@@ -19,13 +19,15 @@ export default function Tablero({ partida, onCambio }) {
     try {
       onCambio(await accion());
     } catch (e) {
-      setError(e.message);
       if (e.status === 409) {
+        setError("Conflicto de versión (409): la partida se actualizó. Recargando estado…");
         try {
           onCambio(await leerPartida(partida.id));
         } catch (e2) {
           setError(e2.message);
         }
+      } else {
+        setError(e.message);
       }
     } finally {
       setOcupado(false);
@@ -33,49 +35,72 @@ export default function Tablero({ partida, onCambio }) {
   }
 
   return (
-    <section className="tarjeta">
-      <h2>Partida {partida.id}</h2>
+    <section className="tarjeta" aria-labelledby="titulo-tablero">
+      <div className="tablero-cabecera">
+        <h2 id="titulo-tablero">Partida #{partida.id}</h2>
+        <div className="badges" role="status">
+          <span className="badge">
+            Ronda {partida.ronda} de {partida.total_sorteo}
+          </span>
+          {partida.linea && <span className="badge badge-linea">¡Línea!</span>}
+          {terminada && <span className="badge badge-bingo">¡BINGO!</span>}
+        </div>
+      </div>
 
-      <p role="status">
-        Ronda {partida.ronda} de {partida.total_sorteo}
-        {partida.linea && " · ¡Línea!"}
-        {terminada && " · ¡BINGO!"}
-      </p>
-
-      <p>
-        {ultima
-          ? <>Suena: <strong>{ultima.title}</strong> — {ultima.artist}
-            {ultima && (
-              <audio
-                key={ultima.id}
-                controls
-                autoPlay={autoplay}
-                src={ultima.audio_path}
-                onError={() => setFalloAudio(true)}
-                onPlay={() => setFalloAudio(false)}
-              >
-                Tu navegador no admite audio.
-              </audio>
-            )}
+      <div className="reproductor">
+        {ultima ? (
+          <>
+            <p className="reproductor-info">
+              Suena: <strong>{ultima.title}</strong> — {ultima.artist}
+            </p>
+            <audio
+              key={ultima.id}
+              controls
+              autoPlay={autoplay}
+              src={ultima.audio_path}
+              onError={() => setFalloAudio(true)}
+              onPlay={() => setFalloAudio(false)}
+            >
+              Tu navegador no admite audio.
+            </audio>
             {falloAudio && (
-              <p className="aviso error" role="alert">No se pudo cargar el audio de esta canción.</p>
+              <p className="aviso error" role="alert">
+                No se pudo cargar el audio de esta canción.
+              </p>
             )}
           </>
-          : "Todavía no ha sonado ninguna canción"
-        }
-      </p>
+        ) : (
+          <p className="reproductor-info">
+            Todavía no ha sonado ninguna canción. Pulsa «Siguiente canción» para empezar.
+          </p>
+        )}
 
-      <button
-        type="button"
-        onClick={() => { setAutoplay(true); ejecutar(() => avanzarSorteo(partida)); }}
-        disabled={ocupado || terminada || !quedan}
-      >
-        Siguiente canción
-      </button>
+        <button
+          type="button"
+          className="btn-primario"
+          onClick={() => {
+            setAutoplay(true);
+            ejecutar(() => avanzarSorteo(partida));
+          }}
+          disabled={ocupado || terminada || !quedan}
+        >
+          {ocupado
+            ? "Actualizando…"
+            : terminada
+              ? "Partida finalizada"
+              : !quedan
+                ? "Sorteo completado"
+                : "Siguiente canción"}
+        </button>
+      </div>
 
-      {error && <p className="aviso error" role="alert">{error}</p>}
+      {error && (
+        <p className="aviso error" role="alert">
+          {error}
+        </p>
+      )}
 
-      <div className="carton">
+      <div className="carton" role="group" aria-label="Cartón 3 por 3">
         {partida.carton.map((c) => (
           <Casilla
             key={c.id}
