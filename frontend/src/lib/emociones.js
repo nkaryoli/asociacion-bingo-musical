@@ -21,3 +21,7 @@ export const TEMAS = [
   { slug: "electronica", nombre: "Electrónica" },
   { slug: "clasicos", nombre: "Clásicos" },
 ];
+
+export const EMOCION_POR_SLUG = Object.fromEntries(
+  EMOCIONES.map((e) => [e.slug, e]),
+);
