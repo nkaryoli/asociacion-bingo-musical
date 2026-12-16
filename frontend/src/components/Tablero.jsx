@@ -5,6 +5,8 @@ import Casilla from "./Casilla.jsx";
 export default function Tablero({ partida, onCambio }) {
   const [error, setError] = useState("");
   const [ocupado, setOcupado] = useState(false);
+  const [autoplay, setAutoplay] = useState(false);
+  const [falloAudio, setFalloAudio] = useState(false);
 
   const terminada = partida.estado === "finished";
   const quedan = partida.ronda < partida.total_sorteo;
@@ -18,7 +20,7 @@ export default function Tablero({ partida, onCambio }) {
       onCambio(await accion());
     } catch (e) {
       setError(e.message);
-      if (e.status === 409) { 
+      if (e.status === 409) {
         try {
           onCambio(await leerPartida(partida.id));
         } catch (e2) {
@@ -42,14 +44,30 @@ export default function Tablero({ partida, onCambio }) {
 
       <p>
         {ultima
-          ? <>Suena: <strong>{ultima.title}</strong> — {ultima.artist}</>
+          ? <>Suena: <strong>{ultima.title}</strong> — {ultima.artist}
+            {ultima && (
+              <audio
+                key={ultima.id}
+                controls
+                autoPlay={autoplay}
+                src={ultima.audio_path}
+                onError={() => setFalloAudio(true)}
+                onPlay={() => setFalloAudio(false)}
+              >
+                Tu navegador no admite audio.
+              </audio>
+            )}
+            {falloAudio && (
+              <p className="aviso error" role="alert">No se pudo cargar el audio de esta canción.</p>
+            )}
+          </>
           : "Todavía no ha sonado ninguna canción"
-				}
+        }
       </p>
 
       <button
         type="button"
-        onClick={() => ejecutar(() => avanzarSorteo(partida))}
+        onClick={() => { setAutoplay(true); ejecutar(() => avanzarSorteo(partida)); }}
         disabled={ocupado || terminada || !quedan}
       >
         Siguiente canción
