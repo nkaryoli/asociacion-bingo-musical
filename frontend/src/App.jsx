@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { obtenerSesion, cerrarSesion } from "./lib/api.js";
-import FormularioCuenta from "./components/FormularioCuenta.jsx";
-import SelectorEmocion from "./components/SelectorEmocion.jsx";
-import Tablero from "./components/Tablero.jsx";
-import Historial from "./components/Historial.jsx";
+import AppRoutes from "./routes/router.jsx";
 
 export default function App() {
   const [usuario, setUsuario] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [partida, setPartida] = useState(null);
+  const navigate = useNavigate();
 
   const cargarSesion = useCallback(async () => {
     setCargando(true);
@@ -39,58 +38,28 @@ export default function App() {
       await cerrarSesion();
       setUsuario(null);
       setPartida(null);
+      navigate("/");
     } catch (e) {
       setError(e.message);
     }
   }
 
+  function abrirPartida(p) {
+    setPartida(p);
+    navigate(`/partida/${p.id}`);
+  }
+
   return (
-    <main className="contenedor">
-      <header className="cabecera">
-        <h1>Bingo musical</h1>
-        {!cargando && usuario && (
-          <div className="usuario-barra">
-            <span>
-              Hola, <strong>{usuario.alias}</strong>
-            </span>
-            <button type="button" onClick={salir}>
-              Cerrar sesión
-            </button>
-          </div>
-        )}
-      </header>
-
-      {cargando && (
-        <p className="aviso info" role="status">
-          Comprobando sesión…
-        </p>
-      )}
-
-      {error && (
-        <div className="aviso error" role="alert">
-          <p>{error}</p>
-          {!usuario && (
-            <button type="button" onClick={cargarSesion}>
-              Reintentar
-            </button>
-          )}
-        </div>
-      )}
-
-      {!cargando && !usuario && !error && <FormularioCuenta onEntrar={setUsuario} />}
-
-      {!cargando && usuario && (
-        <>
-          <SelectorEmocion onCreada={setPartida} />
-
-          {partida && <Tablero key={partida.id} partida={partida} onCambio={setPartida} />}
-
-          <Historial
-            recarga={partida ? `${partida.id}-${partida.version}` : "ninguna"}
-            onAbrir={setPartida}
-          />
-        </>
-      )}
-    </main>
+    <AppRoutes
+      usuario={usuario}
+      cargando={cargando}
+      error={error}
+      partida={partida}
+      onSalir={salir}
+      onReintentar={cargarSesion}
+      onEntrar={setUsuario}
+      onAbrirPartida={abrirPartida}
+      onCambioPartida={setPartida}
+    />
   );
 }
