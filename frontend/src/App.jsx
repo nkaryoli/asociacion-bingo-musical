@@ -50,7 +50,7 @@ export default function App() {
           </p>
           <SelectorEmocion onCreada={setPartida} />
 
-          {partida && <Tablero partida={partida} onCambio={setPartida} />}
+          {partida && <Tablero key={partida.id} partida={partida} onCambio={setPartida} />}
 
           <Historial
             recarga={partida ? `${partida.id}-${partida.version}` : "ninguna"}
