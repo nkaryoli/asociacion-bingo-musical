@@ -58,6 +58,7 @@ export async function cerrarSesion() {
 
 export const listarPartidas = () => api("/api/partidas/listar.php");
 export const leerPartida = (id) => api(`/api/partidas/leer.php?id=${id}`);
+export const obtenerCatalogo = () => api("/api/catalogo.php");
 
 // Cada acción envía la versión que el cliente conoce: PHP decide si sigue vigente.
 export const avanzarSorteo = (p) => {
