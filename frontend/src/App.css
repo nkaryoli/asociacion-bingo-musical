@@ -85,6 +85,19 @@ h3 {
   box-shadow: var(--sombra);
 }
 
+.tarjeta-acceso {
+  max-width: 440px;
+  width: 100%;
+  margin: 1rem auto;
+}
+
+.tabs-acceso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 /* Botones */
 button,
 .btn {
