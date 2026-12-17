@@ -44,13 +44,18 @@ export default function Catalogo() {
   });
 
   return (
-    <section
-      className="bg-[#161922] border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col gap-4"
-      aria-labelledby="titulo-catalogo"
-    >
-      <h2 id="titulo-catalogo" className="text-xl font-bold text-slate-100">
+    <div className="flex flex-col items-center gap-6 w-full py-9">
+      <h2
+        id="titulo-catalogo"
+        className="bg-linear-to-r from-acento to-texto bg-clip-text text-transparent text-5xl font-bold"
+      >
         Catálogo musical
       </h2>
+
+      <section
+        className="w-full bg-superficie/30 border border-slate-800/50 rounded-xl p-9 shadow-xl flex flex-col gap-6"
+        aria-labelledby="titulo-catalogo"
+      >
 
       {error && (
         <div
@@ -60,7 +65,7 @@ export default function Catalogo() {
           <p>{error}</p>
           <button
             type="button"
-            className="px-3 py-1.5 rounded-lg border border-slate-600 bg-[#161922] text-slate-100 hover:bg-[#1f2430] cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-slate-600 bg-superficie text-slate-100 hover:bg-superficie-alt cursor-pointer"
             onClick={cargar}
           >
             Reintentar
@@ -77,12 +82,12 @@ export default function Catalogo() {
       {!error && canciones !== null && (
         <>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="catalogo-emocion" className="text-sm font-semibold text-slate-200">
+            <label htmlFor="catalogo-emocion" className="text-xl font-semibold text-slate-200">
               Filtrar por emoción
             </label>
             <select
               id="catalogo-emocion"
-              className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-[#0d0f14] text-slate-100"
+              className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-fondo text-slate-100"
               value={emocionFiltro}
               onChange={(e) => setEmocionFiltro(e.target.value)}
             >
@@ -98,7 +103,7 @@ export default function Catalogo() {
             </select>
           </div>
 
-          <fieldset className="border border-slate-800 rounded-lg p-4">
+          <fieldset className="border border-acento-oscuro/50 rounded-lg p-6">
             <legend className="font-semibold px-2 text-slate-200">
               Filtrar por temas (OR)
             </legend>
@@ -106,7 +111,7 @@ export default function Catalogo() {
               {TEMAS.map((t) => (
                 <label
                   key={t.slug}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500"
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-acento-oscuro/25 bg-linear-to-t from-acento-oscuro/5 to-texto/5 text-sm cursor-pointer hover:border-acento-oscuro/70"
                 >
                   <input
                     type="checkbox"
@@ -119,12 +124,12 @@ export default function Catalogo() {
             </div>
           </fieldset>
 
-          <p className="p-3 rounded-lg border border-slate-800 bg-[#1f2430] text-slate-200 text-sm" role="status">
+          <p className="p-3 rounded-lg border border-slate-800 bg-superficie text-slate-200 text-sm" role="status">
             Mostrando <strong className="text-white">{filtradas.length}</strong> canciones
           </p>
 
           {filtradas.length === 0 ? (
-            <p className="p-3 rounded-lg border border-slate-800 bg-[#1f2430] text-slate-300">
+            <p className="p-3 rounded-lg border border-slate-800 bg-superficie text-slate-300">
               No hay canciones que coincidan con los filtros seleccionados.
             </p>
           ) : (
@@ -134,7 +139,7 @@ export default function Catalogo() {
                 return (
                   <li
                     key={c.id}
-                    className="flex flex-col gap-1 p-3.5 rounded-lg border-2 border-slate-700 border-l-10 bg-[#1f2430]"
+                    className="flex flex-col gap-1 p-3.5 rounded-lg border-2 border-slate-700 border-l-10 bg-superficie"
                     style={{ borderLeftColor: em?.color ?? "#64748b" }}
                   >
                     <strong className="text-slate-100 leading-snug">{c.title}</strong>
@@ -150,6 +155,7 @@ export default function Catalogo() {
           )}
         </>
       )}
-    </section>
+      </section>
+    </div>
   );
 }
