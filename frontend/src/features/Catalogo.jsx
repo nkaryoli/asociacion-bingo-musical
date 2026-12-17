@@ -44,30 +44,45 @@ export default function Catalogo() {
   });
 
   return (
-    <section className="tarjeta" aria-labelledby="titulo-catalogo">
-      <h2 id="titulo-catalogo">Catálogo musical</h2>
+    <section
+      className="bg-[#161922] border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col gap-4"
+      aria-labelledby="titulo-catalogo"
+    >
+      <h2 id="titulo-catalogo" className="text-xl font-bold text-slate-100">
+        Catálogo musical
+      </h2>
 
       {error && (
-        <div className="aviso error" role="alert">
+        <div
+          className="p-4 rounded-lg border border-rose-500 bg-rose-500/15 text-rose-200 font-semibold flex items-center justify-between gap-4"
+          role="alert"
+        >
           <p>{error}</p>
-          <button type="button" onClick={cargar}>
+          <button
+            type="button"
+            className="px-3 py-1.5 rounded-lg border border-slate-600 bg-[#161922] text-slate-100 hover:bg-[#1f2430] cursor-pointer"
+            onClick={cargar}
+          >
             Reintentar
           </button>
         </div>
       )}
 
       {!error && canciones === null && (
-        <p className="aviso info" role="status">
+        <p className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-200" role="status">
           Cargando catálogo…
         </p>
       )}
 
       {!error && canciones !== null && (
         <>
-          <div className="campo">
-            <label htmlFor="catalogo-emocion">Filtrar por emoción</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="catalogo-emocion" className="text-sm font-semibold text-slate-200">
+              Filtrar por emoción
+            </label>
             <select
               id="catalogo-emocion"
+              className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-[#0d0f14] text-slate-100"
               value={emocionFiltro}
               onChange={(e) => setEmocionFiltro(e.target.value)}
             >
@@ -83,11 +98,16 @@ export default function Catalogo() {
             </select>
           </div>
 
-          <fieldset className="fieldset-grupo">
-            <legend>Filtrar por temas (OR)</legend>
-            <div className="chips-grupo">
+          <fieldset className="border border-slate-800 rounded-lg p-4">
+            <legend className="font-semibold px-2 text-slate-200">
+              Filtrar por temas (OR)
+            </legend>
+            <div className="flex flex-wrap gap-2 mt-1">
               {TEMAS.map((t) => (
-                <label key={t.slug} className="chip">
+                <label
+                  key={t.slug}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500"
+                >
                   <input
                     type="checkbox"
                     checked={temasFiltro.includes(t.slug)}
@@ -99,25 +119,27 @@ export default function Catalogo() {
             </div>
           </fieldset>
 
-          <p className="aviso" role="status">
-            Mostrando <strong>{filtradas.length}</strong> canciones
+          <p className="p-3 rounded-lg border border-slate-800 bg-[#1f2430] text-slate-200 text-sm" role="status">
+            Mostrando <strong className="text-white">{filtradas.length}</strong> canciones
           </p>
 
           {filtradas.length === 0 ? (
-            <p className="aviso">No hay canciones que coincidan con los filtros seleccionados.</p>
+            <p className="p-3 rounded-lg border border-slate-800 bg-[#1f2430] text-slate-300">
+              No hay canciones que coincidan con los filtros seleccionados.
+            </p>
           ) : (
-            <ul className="grid-catalogo">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {filtradas.map((c) => {
                 const em = EMOCION_POR_SLUG[c.emotion_slug];
                 return (
                   <li
                     key={c.id}
-                    className="casilla"
-                    style={{ "--color-emocion": em?.color ?? "#64748b" }}
+                    className="flex flex-col gap-1 p-3.5 rounded-lg border-2 border-slate-700 border-l-10 bg-[#1f2430]"
+                    style={{ borderLeftColor: em?.color ?? "#64748b" }}
                   >
-                    <strong>{c.title}</strong>
-                    <small>{c.artist}</small>
-                    <small className="casilla-meta">
+                    <strong className="text-slate-100 leading-snug">{c.title}</strong>
+                    <small className="text-slate-300">{c.artist}</small>
+                    <small className="flex justify-between gap-2 mt-auto pt-1.5 text-slate-400 text-xs">
                       <span>{em?.nombre ?? c.emotion_slug}</span>
                       {c.theme_slug && <span>{c.theme_slug}</span>}
                     </small>

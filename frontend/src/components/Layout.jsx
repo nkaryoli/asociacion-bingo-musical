@@ -12,7 +12,7 @@ export default function Layout({
   onEntrar,
 }) {
   return (
-    <main className="contenedor">
+    <main className="min-h-screen w-full mx-auto p-5 flex flex-col gap-5">
       <Header
         usuario={!cargando ? usuario : null}
         partida={partida}
@@ -20,16 +20,26 @@ export default function Layout({
       />
 
       {cargando && (
-        <p className="aviso info" role="status">
+        <p
+          className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-200 max-w-5xl w-full mx-auto"
+          role="status"
+        >
           Comprobando sesión…
         </p>
       )}
 
       {error && (
-        <div className="aviso error" role="alert">
+        <div
+          className="p-4 rounded-lg border border-rose-500 bg-rose-500/15 text-rose-200 font-semibold max-w-5xl w-full mx-auto flex items-center justify-between gap-4"
+          role="alert"
+        >
           <p>{error}</p>
           {!usuario && (
-            <button type="button" onClick={onReintentar}>
+            <button
+              type="button"
+              className="px-3 py-1.5 rounded-lg border border-slate-500 bg-[#161922] text-slate-100 hover:bg-[#1f2430] cursor-pointer"
+              onClick={onReintentar}
+            >
               Reintentar
             </button>
           )}
@@ -37,9 +47,12 @@ export default function Layout({
       )}
 
       {!cargando && !usuario && !error && <FormularioCuenta onEntrar={onEntrar} />}
-      <div className="main-outlet">
-        {!cargando && usuario && <Outlet />}
-      </div>
+
+      {!cargando && usuario && (
+        <div className="flex-1 w-full max-w-5xl mx-auto flex flex-col justify-center gap-4">
+          <Outlet />
+        </div>
+      )}
     </main>
   );
 }

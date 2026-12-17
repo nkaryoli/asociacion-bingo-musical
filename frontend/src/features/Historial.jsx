@@ -46,53 +46,77 @@ export default function Historial({ recarga, onAbrir }) {
   }
 
   return (
-    <section className="tarjeta" aria-labelledby="titulo-historial">
-      <h2 id="titulo-historial">Mis partidas</h2>
+    <section
+      className="bg-[#161922] border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col gap-4"
+      aria-labelledby="titulo-historial"
+    >
+      <h2 id="titulo-historial" className="text-xl font-bold text-slate-100">
+        Mis partidas
+      </h2>
 
       {error && (
-        <div className="aviso error" role="alert">
+        <div
+          className="p-4 rounded-lg border border-rose-500 bg-rose-500/15 text-rose-200 font-semibold flex items-center justify-between gap-4"
+          role="alert"
+        >
           <p>{error}</p>
-          <button type="button" onClick={reintentar}>
+          <button
+            type="button"
+            className="px-3 py-1.5 rounded-lg border border-slate-600 bg-[#161922] text-slate-100 hover:bg-[#1f2430] cursor-pointer"
+            onClick={reintentar}
+          >
             Reintentar
           </button>
         </div>
       )}
 
       {!error && partidas === null && (
-        <p className="aviso info" role="status">
+        <p className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-200" role="status">
           Cargando historial…
         </p>
       )}
 
       {!error && partidas !== null && partidas.length === 0 && (
-        <p className="aviso">Todavía no has jugado ninguna partida.</p>
+        <p className="p-3 rounded-lg border border-slate-800 bg-[#1f2430] text-slate-300">
+          Todavía no has jugado ninguna partida.
+        </p>
       )}
 
       {!error && partidas && partidas.length > 0 && (
-        <ul className="lista-historial">
+        <ul className="flex flex-col gap-2.5">
           {partidas.map((p) => {
             const terminada =
               p.estado === "finished" || p.estado === "won" || p.estado === "abandoned";
             return (
-              <li key={p.id} className="item-historial">
-                <div className="item-historial-info">
-                  <strong>Partida #{p.id}</strong>
-                  <span>
+              <li
+                key={p.id}
+                className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-lg border border-slate-800 bg-[#1f2430]"
+              >
+                <div className="flex flex-col gap-1">
+                  <strong className="text-slate-100">Partida #{p.id}</strong>
+                  <span className="text-sm text-slate-300">
                     {p.modo} · {p.emociones.join(" + ")} · ronda {p.ronda}/{p.total_sorteo}
                   </span>
-                  <div className="badges">
+                  <div className="flex flex-wrap gap-2 mt-1">
                     {terminada ? (
-                      <span className="badge badge-bingo">Terminada</span>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-400 text-emerald-300">
+                        Terminada
+                      </span>
                     ) : p.linea ? (
-                      <span className="badge badge-linea">Con línea</span>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 border border-amber-400 text-amber-300">
+                        Con línea
+                      </span>
                     ) : (
-                      <span className="badge">En curso</span>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#161922] border border-slate-600 text-slate-200">
+                        En curso
+                      </span>
                     )}
                   </div>
                 </div>
                 <button
                   type="button"
                   disabled={abriendoId === p.id}
+                  className="px-3.5 py-2 rounded-lg border border-slate-600 bg-[#161922] text-slate-100 font-semibold hover:bg-rose-600 hover:border-rose-600 hover:text-white disabled:opacity-50 cursor-pointer transition-colors"
                   onClick={() => abrir(p.id)}
                 >
                   {abriendoId === p.id ? "Cargando…" : terminada ? "Revisar" : "Reanudar"}

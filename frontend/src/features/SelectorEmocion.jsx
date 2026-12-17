@@ -85,14 +85,23 @@ export default function SelectorEmocion({ onCreada }) {
     });
   }
 
-  return (
-    <form className="tarjeta" onSubmit={crear} aria-labelledby="titulo-config">
-      <h2 id="titulo-config">Nueva partida</h2>
+  const selectClass =
+    'w-full px-3 py-2 rounded-lg border border-slate-700 bg-[#0d0f14] text-slate-100';
 
-      <fieldset className="fieldset-grupo">
-        <legend>Modo de juego</legend>
-        <div className="chips-grupo">
-          <label className="chip">
+  return (
+    <form
+      className="bg-[#161922] border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col gap-4"
+      onSubmit={crear}
+      aria-labelledby="titulo-config"
+    >
+      <h2 id="titulo-config" className="text-xl font-bold text-slate-100">
+        Nueva partida
+      </h2>
+
+      <fieldset className="border border-slate-800 rounded-lg p-4">
+        <legend className="font-semibold px-2 text-slate-200">Modo de juego</legend>
+        <div className="flex flex-wrap gap-2 mt-1">
+          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500">
             <input
               type="radio"
               name="modo"
@@ -101,7 +110,7 @@ export default function SelectorEmocion({ onCreada }) {
             />
             Simple (9 de una emoción)
           </label>
-          <label className="chip">
+          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500">
             <input
               type="radio"
               name="modo"
@@ -113,21 +122,33 @@ export default function SelectorEmocion({ onCreada }) {
         </div>
       </fieldset>
 
-      <div className={modo === 'mix' ? 'fila-selects' : ''}>
-        <div className="campo">
-          <label htmlFor="emocion1">
+      <div className={modo === 'mix' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : ''}>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="emocion1" className="text-sm font-semibold text-slate-200">
             {modo === 'simple' ? 'Emoción (9 canciones)' : 'Emoción principal (5)'}
           </label>
-          <select id="emocion1" value={primera} onChange={e => setPrimera(e.target.value)}>
+          <select
+            id="emocion1"
+            className={selectClass}
+            value={primera}
+            onChange={e => setPrimera(e.target.value)}
+          >
             <option value="">Elige una…</option>
             {opciones(0, modo === 'mix' ? segunda : null)}
           </select>
         </div>
 
         {modo === 'mix' && (
-          <div className="campo">
-            <label htmlFor="emocion2">Segunda emoción (4)</label>
-            <select id="emocion2" value={segunda} onChange={e => setSegunda(e.target.value)}>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="emocion2" className="text-sm font-semibold text-slate-200">
+              Segunda emoción (4)
+            </label>
+            <select
+              id="emocion2"
+              className={selectClass}
+              value={segunda}
+              onChange={e => setSegunda(e.target.value)}
+            >
               <option value="">Elige una…</option>
               {opciones(1, primera)}
             </select>
@@ -135,11 +156,16 @@ export default function SelectorEmocion({ onCreada }) {
         )}
       </div>
 
-      <fieldset className="fieldset-grupo">
-        <legend>Temas (opcional, se combinan con OR)</legend>
-        <div className="chips-grupo">
+      <fieldset className="border border-slate-800 rounded-lg p-4">
+        <legend className="font-semibold px-2 text-slate-200">
+          Temas (opcional, se combinan con OR)
+        </legend>
+        <div className="flex flex-wrap gap-2 mt-1">
           {TEMAS.map(t => (
-            <label key={t.slug} className="chip">
+            <label
+              key={t.slug}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500"
+            >
               <input
                 type="checkbox"
                 checked={temas.includes(t.slug)}
@@ -152,16 +178,26 @@ export default function SelectorEmocion({ onCreada }) {
       </fieldset>
 
       {cargandoDisp && (
-        <p className="aviso info" role="status">
+        <p className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm" role="status">
           Comprobando disponibilidad en el catálogo…
         </p>
       )}
 
-      {error && <p className="aviso error" role="alert">{error}</p>}
+      {error && (
+        <p className="p-3 rounded-lg border border-rose-500 bg-rose-500/15 text-rose-200 text-sm font-semibold" role="alert">
+          {error}
+        </p>
+      )}
 
-      <button type="submit" className="btn-primario" disabled={!listo || creando || cargandoDisp}>
-        {creando ? 'Creando partida…' : 'Crear partida'}
-      </button>
+      <div>
+        <button
+          type="submit"
+          disabled={!listo || creando || cargandoDisp}
+          className="px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold cursor-pointer transition-colors"
+        >
+          {creando ? 'Creando partida…' : 'Crear partida'}
+        </button>
+      </div>
     </form>
   );
 }
