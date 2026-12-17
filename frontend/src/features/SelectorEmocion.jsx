@@ -89,115 +89,117 @@ export default function SelectorEmocion({ onCreada }) {
     'w-full px-3 py-2 rounded-lg border border-slate-700 bg-[#0d0f14] text-slate-100';
 
   return (
-    <form
-      className="bg-[#161922] border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col gap-4"
-      onSubmit={crear}
-      aria-labelledby="titulo-config"
-    >
-      <h2 id="titulo-config" className="text-xl font-bold text-slate-100">
+    <div className='flex flex-col items-center gap-6'>
+      <h2 id="titulo-config" className="bg-linear-to-r from-acento to-texto bg-clip-text text-transparent text-5xl font-bold">
         Nueva partida
       </h2>
 
-      <fieldset className="border border-slate-800 rounded-lg p-4">
-        <legend className="font-semibold px-2 text-slate-200">Modo de juego</legend>
-        <div className="flex flex-wrap gap-2 mt-1">
-          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500">
-            <input
-              type="radio"
-              name="modo"
-              checked={modo === 'simple'}
-              onChange={() => { setModo('simple'); setSegunda(''); }}
-            />
-            Simple (9 de una emoción)
-          </label>
-          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500">
-            <input
-              type="radio"
-              name="modo"
-              checked={modo === 'mix'}
-              onChange={() => setModo('mix')}
-            />
-            Mix (5 + 4 de dos emociones)
-          </label>
-        </div>
-      </fieldset>
+      <form
+        className="bg-superficie/30 border border-slate-800/50 rounded-xl p-9 shadow-xl flex flex-col gap-9"
+        onSubmit={crear}
+        aria-labelledby="titulo-config"
+      >
+        <fieldset className="border border-acento-oscuro/50 rounded-lg p-6">
+          <legend className="font-semibold px-2 text-slate-200">Modo de juego</legend>
+          <div className="flex flex-wrap gap-3 mt-1">
+            <label className="w-full inline-flex items-center gap-2 px-6 py-2 rounded-lg border border-acento-oscuro/25 bg-linear-to-t from-acento-oscuro/5 to-texto/5 text-sm cursor-pointer hover:border-acento-oscuro/70">
+              <input
+                type="radio"
+                name="modo"
+                checked={modo === 'simple'}
+                onChange={() => { setModo('simple'); setSegunda(''); }}
+              />
+              Simple (9 de una emoción)
+            </label>
+            <label className="w-full inline-flex items-center gap-2 px-6 py-2 rounded-lg border border-acento-oscuro/25 bg-linear-to-t from-acento-oscuro/5 to-texto/5 text-sm cursor-pointer hover:border-acento-oscuro/70">
+              <input
+                type="radio"
+                name="modo"
+                checked={modo === 'mix'}
+                onChange={() => setModo('mix')}
+              />
+              Mix (5 + 4 de dos emociones)
+            </label>
+          </div>
+        </fieldset>
 
-      <div className={modo === 'mix' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : ''}>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="emocion1" className="text-sm font-semibold text-slate-200">
-            {modo === 'simple' ? 'Emoción (9 canciones)' : 'Emoción principal (5)'}
-          </label>
-          <select
-            id="emocion1"
-            className={selectClass}
-            value={primera}
-            onChange={e => setPrimera(e.target.value)}
-          >
-            <option value="">Elige una…</option>
-            {opciones(0, modo === 'mix' ? segunda : null)}
-          </select>
-        </div>
-
-        {modo === 'mix' && (
+        <div className={modo === 'mix' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : ''}>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="emocion2" className="text-sm font-semibold text-slate-200">
-              Segunda emoción (4)
+            <label htmlFor="emocion1" className="text-sm font-semibold text-slate-200">
+              {modo === 'simple' ? 'Emoción (9 canciones)' : 'Emoción principal (5)'}
             </label>
             <select
-              id="emocion2"
+              id="emocion1"
               className={selectClass}
-              value={segunda}
-              onChange={e => setSegunda(e.target.value)}
+              value={primera}
+              onChange={e => setPrimera(e.target.value)}
             >
               <option value="">Elige una…</option>
-              {opciones(1, primera)}
+              {opciones(0, modo === 'mix' ? segunda : null)}
             </select>
           </div>
-        )}
-      </div>
 
-      <fieldset className="border border-slate-800 rounded-lg p-4">
-        <legend className="font-semibold px-2 text-slate-200">
-          Temas (opcional, se combinan con OR)
-        </legend>
-        <div className="flex flex-wrap gap-2 mt-1">
-          {TEMAS.map(t => (
-            <label
-              key={t.slug}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-[#1f2430] text-sm cursor-pointer hover:border-slate-500"
-            >
-              <input
-                type="checkbox"
-                checked={temas.includes(t.slug)}
-                onChange={() => alternarTema(t.slug)}
-              />
-              {t.nombre}
-            </label>
-          ))}
+          {modo === 'mix' && (
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="emocion2" className="text-sm font-semibold text-slate-200">
+                Segunda emoción (4)
+              </label>
+              <select
+                id="emocion2"
+                className={selectClass}
+                value={segunda}
+                onChange={e => setSegunda(e.target.value)}
+              >
+                <option value="">Elige una…</option>
+                {opciones(1, primera)}
+              </select>
+            </div>
+          )}
         </div>
-      </fieldset>
 
-      {cargandoDisp && (
-        <p className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm" role="status">
-          Comprobando disponibilidad en el catálogo…
-        </p>
-      )}
+        <fieldset className="border border-acento-oscuro/50 rounded-lg p-6">
+          <legend className="font-semibold px-2 text-slate-200">
+            Temas (opcional, se combinan con OR)
+          </legend>
+          <div className="flex flex-wrap gap-2 mt-1">
+            {TEMAS.map(t => (
+              <label
+                key={t.slug}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-linear-to-t from-acento-oscuro/30 to-superficie/5 hover:from-acento-oscuro/70 text-sm cursor-pointer border-transparent  hover:border-acento"
+              >
+                <input
+                  type="checkbox"
+                  checked={temas.includes(t.slug)}
+                  onChange={() => alternarTema(t.slug)}
+                />
+                {t.nombre}
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      {error && (
-        <p className="p-3 rounded-lg border border-rose-500 bg-rose-500/15 text-rose-200 text-sm font-semibold" role="alert">
-          {error}
-        </p>
-      )}
+        {cargandoDisp && (
+          <p className="p-3 text-texto" role="status">
+            Comprobando disponibilidad en el catálogo . . .
+          </p>
+        )} 
 
-      <div>
-        <button
-          type="submit"
-          disabled={!listo || creando || cargandoDisp}
-          className="px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold cursor-pointer transition-colors"
-        >
-          {creando ? 'Creando partida…' : 'Crear partida'}
-        </button>
-      </div>
-    </form>
+        {error && (
+          <p className="p-3 rounded-lg border border-red-400 bg-red-200/5 text-red-500 text-sm font-semibold" role="alert">
+            {error}
+          </p>
+        )}
+
+        <div>
+          <button
+            type="submit"
+            disabled={!listo || creando || cargandoDisp}
+            className="px-4 py-2.5 rounded-lg bg-acento hover:bg-acento-oscuro disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold cursor-pointer transition-colors"
+          >
+            {creando ? 'Creando partida…' : 'Crear partida'}
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }
