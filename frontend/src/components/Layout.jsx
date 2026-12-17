@@ -37,7 +37,7 @@ export default function Layout({
           {!usuario && (
             <button
               type="button"
-              className="px-3 py-1.5 rounded-lg border border-slate-500 bg-[#161922] text-slate-100 hover:bg-[#1f2430] cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-slate-500 bg-superficie text-slate-100 hover:bg-superficie-alt cursor-pointer"
               onClick={onReintentar}
             >
               Reintentar
