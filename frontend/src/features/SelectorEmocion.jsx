@@ -89,7 +89,7 @@ export default function SelectorEmocion({ onCreada }) {
     'w-full px-3 py-2 rounded-lg border border-slate-700 bg-[#0d0f14] text-slate-100';
 
   return (
-    <div className='flex flex-col items-center gap-6'>
+    <div className='flex flex-col items-center gap-6 py-9'>
       <h2 id="titulo-config" className="bg-linear-to-r from-acento to-texto bg-clip-text text-transparent text-5xl font-bold">
         Nueva partida
       </h2>
