@@ -1,25 +1,25 @@
 :root {
-  --acento: #1a56db;
-  --acento-oscuro: #1340a8;
-  --acento-suave: #e8effd;
-  --fondo: #f3f5f9;
-  --superficie: #ffffff;
-  --superficie-alt: #f8fafc;
-  --texto: #18202c;
-  --texto-suave: #4a5568;
-  --borde: #cbd5e1;
-  --borde-fuerte: #64748b;
+  --acento: #e11d1d;
+  --acento-oscuro: #be1212;
+  --acento-suave: rgba(225, 29, 72, 0.16);
+  --fondo: #0d0f14;
+  --superficie: #161922;
+  --superficie-alt: #1f2430;
+  --texto: #f1f5f9;
+  --texto-suave: #94a3b8;
+  --borde: #26282b;
+  --borde-fuerte: #282c31;
 
-  --exito: #166534;
-  --exito-fondo: #dcfce7;
-  --error: #b42318;
-  --error-fondo: #fee4e2;
-  --aviso: #92400e;
-  --aviso-fondo: #fef3c7;
+  --exito: #4ade80;
+  --exito-fondo: rgba(34, 197, 94, 0.14);
+  --error: #fda4af;
+  --error-fondo: rgba(225, 29, 72, 0.18);
+  --aviso: #fbbf24;
+  --aviso-fondo: rgba(245, 158, 11, 0.16);
 
   --radio: 12px;
   --radio-sm: 8px;
-  --sombra: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.35);
   --transicion: 160ms ease;
 }
 
@@ -31,7 +31,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   background: var(--fondo);
   color: var(--texto);
@@ -40,17 +40,33 @@ body {
 h1,
 h2,
 h3 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
   margin-top: 0;
-  line-height: 1.25;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .contenedor {
-  max-width: 980px;
+  /* max-width: 1280px; */
+  /* background-color: #0af780; */
+  min-height: 100vh;
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+.main-outlet {
+  flex: 1;
+  width: 100%;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* Cabecera */
@@ -66,7 +82,8 @@ h3 {
 
 .cabecera h1 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: 2.65rem;
+  color: var(--acento);
 }
 
 .usuario-barra {
@@ -78,11 +95,12 @@ h3 {
 
 /* Tarjetas */
 .tarjeta {
-  background: var(--superficie);
+  /* display: flex; */
+  /* background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
-  padding: 1.25rem;
-  box-shadow: var(--sombra);
+  padding: 1.65rem;
+  box-shadow: var(--sombra); */
 }
 
 .tarjeta-acceso {
@@ -120,7 +138,7 @@ button,
 button:hover:not(:disabled),
 .btn:hover:not(:disabled) {
   background: var(--superficie-alt);
-  border-color: var(--texto);
+  border-color: var(--acento);
 }
 
 button:disabled,
@@ -285,12 +303,12 @@ select {
 .reproductor {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  padding: 0.9rem;
+  gap: 1.65rem;
+  padding: 1.65rem;
   border-radius: var(--radio-sm);
   background: var(--superficie-alt);
   border: 1px solid var(--borde);
-  margin-bottom: 1rem;
+  margin-bottom: 1.65rem;
 }
 
 .reproductor-info {
@@ -304,7 +322,12 @@ select {
 .carton {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 1.65rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.65rem;
+  box-shadow: var(--sombra);
 }
 
 @media (max-width: 600px) {
@@ -317,7 +340,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.8rem;
+  padding: 1.25rem;
   border: 2px solid var(--borde-fuerte);
   border-left: 0.6rem solid var(--color-emocion, var(--borde-fuerte));
   border-radius: var(--radio-sm);

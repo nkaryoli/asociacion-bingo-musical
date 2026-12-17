@@ -1,16 +1,16 @@
 export const EMOCIONES = [
-  { slug: "tristeza", nombre: "Tristeza", color: "#4679BD" },
-  { slug: "alegria", nombre: "Alegría", color: "#E6B422" },
-  { slug: "rabia", nombre: "Rabia", color: "#C74440" },
-  { slug: "calma", nombre: "Calma", color: "#319B92" },
-  { slug: "melancolia", nombre: "Melancolía", color: "#83749A" },
-  { slug: "energia", nombre: "Energía", color: "#E87828" },
-  { slug: "esperanza", nombre: "Esperanza", color: "#45965A" },
-  { slug: "nostalgia", nombre: "Nostalgia", color: "#AB7955" },
-  { slug: "euforia", nombre: "Euforia", color: "#C34C98" },
-  { slug: "tension", nombre: "Tensión", color: "#7051A0" },
-  { slug: "ternura", nombre: "Ternura", color: "#D4829C" },
-  { slug: "sorpresa", nombre: "Sorpresa", color: "#2E9EB2" },
+  { slug: "tristeza", nombre: "Tristeza", color: "#006effff" },
+  { slug: "alegria", nombre: "Alegría", color: "#f0b810ff" },
+  { slug: "rabia", nombre: "Rabia", color: "#dd1d17ff" },
+  { slug: "calma", nombre: "Calma", color: "#00ffeaff" },
+  { slug: "melancolia", nombre: "Melancolía", color: "#6500fcff" },
+  { slug: "energia", nombre: "Energía", color: "#ff6a00ff" },
+  { slug: "esperanza", nombre: "Esperanza", color: "#00b630ff" },
+  { slug: "nostalgia", nombre: "Nostalgia", color: "#ad4a03ff" },
+  { slug: "euforia", nombre: "Euforia", color: "#ff00a2ff" },
+  { slug: "tension", nombre: "Tensión", color: "#bb5dfaff" },
+  { slug: "ternura", nombre: "Ternura", color: "#fa8aadff" },
+  { slug: "sorpresa", nombre: "Sorpresa", color: "#23adc5ff" },
 ];
 
 export const TEMAS = [

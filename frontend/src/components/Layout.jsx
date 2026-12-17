@@ -37,8 +37,9 @@ export default function Layout({
       )}
 
       {!cargando && !usuario && !error && <FormularioCuenta onEntrar={onEntrar} />}
-
-      {!cargando && usuario && <Outlet />}
+      <div className="main-outlet">
+        {!cargando && usuario && <Outlet />}
+      </div>
     </main>
   );
 }
