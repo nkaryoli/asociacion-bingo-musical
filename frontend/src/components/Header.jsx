@@ -48,9 +48,11 @@ export default function Header({ usuario, partida, onSalir }) {
             <button
               type="button"
               onClick={onSalir}
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
               className="px-2 py-2 rounded-lg border border-acento-oscuro/70 bg-superficie text-acento-oscuro/90 font-semibold hover:bg-superficie-alt hover:text-acento hover:border-acento cursor-pointer transition-colors"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out preview-icon"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out preview-icon"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
             </button>
           </div>
         </>
